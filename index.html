@@ -6,92 +6,150 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Jacob Widdowson - Portfolio</title>
     <link rel="stylesheet" href="styles.css">
-  <style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f4;
-        margin: 0;
-        padding: 0;
-    }
+    <style>
+        * { box-sizing: border-box; }
 
-    header {
-        background-color: #111;
-        color: white;
-        padding: 20px 0;
-        text-align: center;
-    }
-    header h1 {
-    color: #00ffcc;
-    text-shadow: 0 0 5px #00ffcc;
-}
-    header p {
-    color: #cccccc;
-}
-    nav {
-        background-color: #222;
-        overflow: hidden;
-    }
+        html { scroll-behavior: smooth; }
 
-    nav a {
-        color: white;
-        padding: 14px 20px;
-        text-decoration: none;
-        float: left;
-    }
+        body {
+            font-family: Arial, sans-serif;
+            color: #222;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
 
-    nav a:hover {
-        background-color: #00ffcc;
-        color: black;
-    }
+        header {
+            background: #111;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
 
-    .content {
-        padding: 20px;
-        max-width: 900px;
-        margin: auto;
-    }
+        header h1 {
+            color: #00ffcc;
+            text-shadow: 0 0 5px #00ffcc;
+            margin: 0 0 10px;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+        }
 
-    section {
-        margin-bottom: 40px;
-        background: white;
-        padding: 20px;
-        border-radius: 8px;
-    }
+        header p { color: #ccc; margin: 0; }
 
-    h1, h2, h3 {
-        color: #222;
-    }
+        nav {
+            background: #222;
+            display: flex;
+            flex-wrap: wrap;
+        }
 
-    .project {
-        background: #fafafa;
-        padding: 15px;
-        margin-top: 15px;
-        border-left: 4px solid #00ffcc;
-        border-radius: 5px;
-    }
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
 
-    .project h3 {
-        margin-top: 0;
-    }
+        nav a:hover, nav a:focus-visible {
+            background: #00ffcc;
+            color: #111;
+        }
 
-    ul {
-        list-style-type: square;
-        padding-left: 20px;
-    }
+        .content {
+            width: 100%;
+            max-width: 940px;
+            padding: 20px;
+            margin: 0 auto;
+            flex: 1;
+        }
 
-    a {
-        color: #0077cc;
-    }
+        section {
+            margin: 0 0 32px;
+            padding: 24px;
+            background: #fff;
+            border-radius: 8px;
+        }
 
-    footer {
-        background-color: #111;
-        color: white;
-        text-align: center;
-        padding: 10px 0;
-        position: fixed;
-        width: 100%;
-        bottom: 0;
-    }
-</style>
+        h1, h2, h3 { color: #222; }
+        h2 { margin-top: 0; }
+        h4 { margin: 26px 0 8px; font-size: 1.05rem; }
+
+        .project {
+            background: #fafafa;
+            padding: 18px;
+            margin-top: 15px;
+            border-left: 4px solid #00ffcc;
+            border-radius: 5px;
+        }
+
+        .project h3 { margin-top: 0; }
+
+        .architecture-diagram {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        ul { list-style-type: square; padding-left: 22px; }
+        ol { padding-left: 22px; }
+        li { margin: 4px 0; }
+        a { color: #006bb8; overflow-wrap: anywhere; }
+
+        .lab-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: #161616;
+            color: white;
+            padding: 18px 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: #00e6bf;
+            font-size: 28px;
+        }
+
+        .stat-card p { margin: 5px 0 0; }
+
+        .project-link {
+            display: inline-block;
+            background: #161616;
+            color: #00e6bf;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .project-link:hover, .project-link:focus-visible {
+            background: #00ffcc;
+            color: #111;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 10px 20px;
+            margin-top: auto;
+        }
+
+        @media (max-width: 600px) {
+            nav a { padding: 12px 14px; }
+            .content { padding: 12px; }
+            section { padding: 16px; margin-bottom: 20px; }
+            .project { padding: 12px; }
+        }
+    </style>
 </head>
 <body>
 
@@ -100,282 +158,268 @@
         <p>Cybersecurity engineer | Threat Enthusiast | Lifelong Learner</p>
     </header>
 
-    <nav>
+    <nav aria-label="Main navigation">
         <a href="#about">About Me</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#certifications"> Certifications</a>
+        <a href="#certifications">Certifications</a>
         <a href="#contact">Contact</a>
     </nav>
 
-    <div class="content">
+    <main class="content">
         <!-- About Me Section -->
         <section id="about" class="intro">
-            <h1>About Me</h1>
+            <h2>About Me</h2>
             <p>Hello! I'm Jacob Widdowson, a passionate Cybersecurity engineer with experience in HTML, CSS, JavaScript, and Python. I love creating safe and user-friendly ideas. Feel free to explore my projects below!</p>
         </section>
         
+        <!-- Skills Section -->
         <section id="skills">
-  <!-- Skills Section -->
-<section id="skills">
-    <h2>Skills</h2>
+            <h2>Skills</h2>
 
-    <ul>
-        <li><strong>Security Tools:</strong> Splunk, Wireshark, Nmap, Lynis, Auditd, AIDE</li>
-        <li><strong>Cybersecurity:</strong> Threat Detection, Network Security, Vulnerability Management, System Hardening</li>
-        <li><strong>Systems:</strong> Linux Administration, Windows, SSH, LVM</li>
-        <li><strong>Languages:</strong> Python, Bash, JavaScript, HTML, CSS</li>
-        <li><strong>Frameworks:</strong> NIST RMF, CIS Controls</li>
-    </ul>
-</section>
+            <ul>
+                <li><strong>Security Tools:</strong> Splunk, Wireshark, Nmap, Lynis, Auditd, AIDE</li>
+                <li><strong>Cybersecurity:</strong> Threat Detection, Network Security, Vulnerability Management, System Hardening</li>
+                <li><strong>Systems:</strong> Linux Administration, Windows, SSH, LVM</li>
+                <li><strong>Languages:</strong> Python, Bash, JavaScript, HTML, CSS</li>
+                <li><strong>Frameworks:</strong> NIST RMF, CIS Controls</li>
+            </ul>
+        </section>
 
-<!-- Projects Section -->
-<section id="projects">
-    <h2>Projects</h2>
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Projects</h2>
 
-    <div class="project">
+            <div class="project">
 
-        <h3>Project Delorean — Enterprise Cybersecurity Home Lab</h3>
+                <h3>Project Delorean — Enterprise Cybersecurity Home Lab</h3>
 
-        <p>
-            Project Delorean is an evolving cybersecurity home lab designed
-            to integrate enterprise infrastructure, security operations,
-            automation, and AI-assisted security investigations.
-            The environment serves as a foundation for developing and testing
-            modern cybersecurity solutions.
-        </p>
+                <p>
+                    Project Delorean is an evolving cybersecurity home lab designed
+                    to integrate enterprise infrastructure, security operations,
+                    automation, and AI-assisted security investigations.
+                    The environment serves as a foundation for developing and testing
+                    modern cybersecurity solutions.
+                </p>
 
-        <p>
-            <strong>Project Status:</strong> Active Development —
-            Phase 1 completed with outstanding findings documented.
-        </p>
+                <p>
+                    <strong>Project Status:</strong> Active Development —
+                    Phase 1 completed with outstanding findings documented.
+                </p>
 
-        <h4>Project Goals</h4>
+                <h4>Project Goals</h4>
 
-        <ul>
-            <li>Build secure and scalable cybersecurity infrastructure</li>
-            <li>Develop Python-based security automation tools</li>
-            <li>Implement isolated virtual networks and workloads</li>
-            <li>Centralize security monitoring and event correlation</li>
-            <li>Integrate AI-assisted security investigations</li>
-            <li>Document and validate each infrastructure deployment</li>
-        </ul>
+                <ul>
+                    <li>Build secure and scalable cybersecurity infrastructure</li>
+                    <li>Develop Python-based security automation tools</li>
+                    <li>Implement isolated virtual networks and workloads</li>
+                    <li>Centralize security monitoring and event correlation</li>
+                    <li>Integrate AI-assisted security investigations</li>
+                    <li>Document and validate each infrastructure deployment</li>
+                </ul>
 
-        <h4>Home Lab Architecture</h4>
+                <h4>Home Lab Architecture</h4>
 
-        <img
-            src="images/Delorean_Home_Lab_Architecture.png"
-            alt="Delorean Home Lab Architecture"
-            style="width: 100%; height: auto; border-radius: 8px;"
-            loading="lazy"
-        >
+                <img
+                    src="images/Delorean_Home_Lab_Architecture.png"
+                    alt="Delorean Home Lab Architecture"
+                    class="architecture-diagram"
+                    loading="lazy"
+                >
 
-        <h4>Current Infrastructure</h4>
+                <h4>Current Infrastructure</h4>
 
-        <ul>
-            <li><strong>Physical Server:</strong> Delorean</li>
-            <li><strong>Operating System:</strong> Ubuntu Server</li>
-            <li><strong>Storage Management:</strong> LVM</li>
-            <li><strong>Remote Administration:</strong> OpenSSH</li>
-            <li><strong>Network Protection:</strong> UFW</li>
-        </ul>
+                <ul>
+                    <li><strong>Physical Server:</strong> Delorean</li>
+                    <li><strong>Operating System:</strong> Ubuntu Server</li>
+                    <li><strong>Storage Management:</strong> LVM</li>
+                    <li><strong>Remote Administration:</strong> OpenSSH</li>
+                    <li><strong>Network Protection:</strong> UFW</li>
+                </ul>
 
-        <h4>Implemented Security Technologies</h4>
+                <h4>Implemented Security Technologies</h4>
 
-        <ul>
-            <li><strong>Lynis:</strong> Linux security auditing</li>
-            <li><strong>Auditd:</strong> Security event monitoring</li>
-            <li><strong>AIDE:</strong> File integrity monitoring</li>
-            <li><strong>UFW:</strong> Host-based firewall</li>
-            <li><strong>OpenSSH:</strong> Secure remote administration</li>
-            <li><strong>AppArmor:</strong> Application access control</li>
-        </ul>
+                <ul>
+                    <li><strong>Lynis:</strong> Linux security auditing</li>
+                    <li><strong>Auditd:</strong> Security event monitoring</li>
+                    <li><strong>AIDE:</strong> File integrity monitoring</li>
+                    <li><strong>UFW:</strong> Host-based firewall</li>
+                    <li><strong>OpenSSH:</strong> Secure remote administration</li>
+                    <li><strong>AppArmor:</strong> Application access control</li>
+                </ul>
 
-        <h4>Build Roadmap</h4>
+                <h4>Build Roadmap</h4>
 
-        <ol>
-            <li>
-                <strong>Phase 1:</strong> Linux Hardening &amp; Security Monitoring
-                — Completed
-            </li>
-            <li>
-                <strong>Phase 2:</strong> Storage Architecture, Backup &amp; Recovery
-                — Planned
-            </li>
-            <li>
-                <strong>Phase 3:</strong> Python Security Automation &amp; Event Correlation
-                — Planned
-            </li>
-            <li>
-                <strong>Phase 4:</strong> Virtualization &amp; Network Isolation
-                — Planned
-            </li>
-            <li>
-                <strong>Phase 5:</strong> Enterprise SOC Infrastructure
-                — Planned
-            </li>
-            <li>
-                <strong>Phase 6:</strong> MCP &amp; AI-Assisted Security Investigations
-                — Planned
-            </li>
-            <li>
-                <strong>Phase 7:</strong> Infrastructure Automation &amp; Orchestration
-                — Planned
-            </li>
-        </ol>
+                <ol>
+                    <li>
+                        <strong>Phase 1:</strong> Linux Hardening &amp; Security Monitoring
+                        — Completed with outstanding findings
+                    </li>
+                    <li>
+                        <strong>Phase 2:</strong> Storage Architecture, Backup &amp; Recovery
+                        — Planned
+                    </li>
+                    <li>
+                        <strong>Phase 3:</strong> Python Security Automation &amp; Event Correlation
+                        — Planned
+                    </li>
+                    <li>
+                        <strong>Phase 4:</strong> Virtualization &amp; Network Isolation
+                        — Planned
+                    </li>
+                    <li>
+                        <strong>Phase 5:</strong> Enterprise SOC Infrastructure
+                        — Planned
+                    </li>
+                    <li>
+                        <strong>Phase 6:</strong> MCP &amp; AI-Assisted Security Investigations
+                        — Planned
+                    </li>
+                    <li>
+                        <strong>Phase 7:</strong> Infrastructure Automation &amp; Orchestration
+                        — Planned
+                    </li>
+                </ol>
 
-        <h4>Key Accomplishments</h4>
+                <h4>Key Accomplishments</h4>
 
-        <ul>
-            <li>Implemented SSH key-based authentication</li>
-            <li>Established a default-deny inbound firewall policy</li>
-            <li>Deployed 10 persistent security audit rules</li>
-            <li>Validated file integrity monitoring and automated reporting</li>
-            <li>Investigated 40,890 reported filesystem removals</li>
-            <li>Diagnosed and remediated an AIDE software defect</li>
-            <li>Reduced network initialization wait time by approximately 98.3%</li>
-            <li>Improved the Lynis hardening index from 65 to 67</li>
-        </ul>
+                <ul>
+                    <li>Implemented SSH key-based authentication</li>
+                    <li>Established a default-deny inbound firewall policy</li>
+                    <li>Deployed 10 persistent security audit rules</li>
+                    <li>Validated file integrity monitoring and automated reporting</li>
+                    <li>Investigated 40,890 reported filesystem removals</li>
+                    <li>Diagnosed and remediated an AIDE software defect</li>
+                    <li>Reduced network initialization wait time by approximately 98.3%</li>
+                    <li>Improved the Lynis hardening index from 65 to 67</li>
+                </ul>
 
-        <h4>Skills Demonstrated</h4>
+                <h4>Skills Demonstrated</h4>
 
-        <ul>
-            <li>Linux System Administration</li>
-            <li>Infrastructure Security</li>
-            <li>System Hardening</li>
-            <li>Identity and Access Management</li>
-            <li>Firewall Administration</li>
-            <li>Vulnerability and Patch Management</li>
-            <li>Security Event Analysis</li>
-            <li>File Integrity Monitoring</li>
-            <li>Root Cause Analysis</li>
-            <li>Software Troubleshooting and Remediation</li>
-            <li>Change Management</li>
-            <li>Technical Documentation</li>
-        </ul>
+                <ul>
+                    <li>Linux System Administration</li>
+                    <li>Infrastructure Security</li>
+                    <li>System Hardening</li>
+                    <li>Identity and Access Management</li>
+                    <li>Firewall Administration</li>
+                    <li>Vulnerability and Patch Management</li>
+                    <li>Security Event Analysis</li>
+                    <li>File Integrity Monitoring</li>
+                    <li>Root Cause Analysis</li>
+                    <li>Software Troubleshooting and Remediation</li>
+                    <li>Change Management</li>
+                    <li>Technical Documentation</li>
+                </ul>
 
-        <h4>Lab Statistics</h4>
+                <h4>Lab Statistics</h4>
 
-        <div style="
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-            margin: 20px 0;
-        ">
+                <div class="lab-stats">
 
-            <div style="background: #161616; color: white; padding: 18px; border-radius: 8px; text-align: center;">
-                <strong style="color: #00e6bf; font-size: 28px;">1</strong>
-                <p>Physical Server</p>
+                    <div class="stat-card">
+                        <strong>1</strong>
+                        <p>Physical Server</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <strong>16</strong>
+                        <p>CPU Threads</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <strong>50 GiB</strong>
+                        <p>System Memory</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <strong>1 TB</strong>
+                        <p>Physical Storage</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <strong>10</strong>
+                        <p>Audit Rules</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <strong>67</strong>
+                        <p>Lynis Hardening Index</p>
+                    </div>
+
+                </div>
+
+                <h4>Future Enhancements</h4>
+
+                <ul>
+                    <li>Python Security Event Correlation</li>
+                    <li>AI-Assisted Threat Investigation</li>
+                    <li>Model Context Protocol (MCP) Integration</li>
+                    <li>Virtualization and Network Segmentation</li>
+                    <li>Active Directory and Windows Security</li>
+                    <li>Splunk SIEM and Security Onion</li>
+                    <li>Microsoft Sentinel Integration</li>
+                    <li>Microsoft Entra ID Hybrid Identity</li>
+                    <li>Wazuh and Velociraptor Evaluation</li>
+                    <li>Docker Security Testing</li>
+                    <li>Automated SOAR Workflows</li>
+                </ul>
+
+                <h4>Build Log &amp; Technical Documentation</h4>
+
+                <p>
+                    Explore the project's implementation procedures, security
+                    assessments, configuration examples, troubleshooting
+                    investigations, and validation evidence on GitHub.
+                </p>
+
+                <a
+                    href="https://github.com/jbwiddowson/enterprise-home-lab"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                >
+                    View Project on GitHub
+                </a>
+
             </div>
 
-            <div style="background: #161616; color: white; padding: 18px; border-radius: 8px; text-align: center;">
-                <strong style="color: #00e6bf; font-size: 28px;">16</strong>
-                <p>CPU Threads</p>
-            </div>
+            <!-- Add future standalone projects here -->
 
-            <div style="background: #161616; color: white; padding: 18px; border-radius: 8px; text-align: center;">
-                <strong style="color: #00e6bf; font-size: 28px;">50 GiB</strong>
-                <p>System Memory</p>
-            </div>
+        </section>
 
-            <div style="background: #161616; color: white; padding: 18px; border-radius: 8px; text-align: center;">
-                <strong style="color: #00e6bf; font-size: 28px;">1 TB</strong>
-                <p>Physical Storage</p>
-            </div>
+        <!-- Certifications Section -->
+        <section id="certifications">
+            <h2>Certifications &amp; Learning</h2>
 
-            <div style="background: #161616; color: white; padding: 18px; border-radius: 8px; text-align: center;">
-                <strong style="color: #00e6bf; font-size: 28px;">10</strong>
-                <p>Audit Rules</p>
-            </div>
+            <h4>Completed</h4>
 
-            <div style="background: #161616; color: white; padding: 18px; border-radius: 8px; text-align: center;">
-                <strong style="color: #00e6bf; font-size: 28px;">67</strong>
-                <p>Lynis Hardening Index</p>
-            </div>
+            <ul>
+                <li>Associate in Applied Science — Cybersecurity (Wake Tech)</li>
+                <li>Google Cybersecurity Professional Certificate</li>
+            </ul>
 
-        </div>
+            <h4>In Progress</h4>
 
-        <h4>Future Enhancements</h4>
-
-        <ul>
-            <li>Python Security Event Correlation</li>
-            <li>AI-Assisted Threat Investigation</li>
-            <li>Model Context Protocol (MCP) Integration</li>
-            <li>Virtualization and Network Segmentation</li>
-            <li>Active Directory and Windows Security</li>
-            <li>Splunk SIEM and Security Onion</li>
-            <li>Microsoft Sentinel Integration</li>
-            <li>Microsoft Entra ID Hybrid Identity</li>
-            <li>Wazuh and Velociraptor Evaluation</li>
-            <li>Docker Security Testing</li>
-            <li>Automated SOAR Workflows</li>
-        </ul>
-
-        <h4>Build Log &amp; Technical Documentation</h4>
-
-        <p>
-            Explore the project's implementation procedures, security
-            assessments, configuration examples, troubleshooting
-            investigations, and validation evidence on GitHub.
-        </p>
-
-        <a
-            href="https://github.com/jbwiddowson/enterprise-home-lab"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="
-                display: inline-block;
-                background: #161616;
-                color: #00e6bf;
-                padding: 12px 20px;
-                border-radius: 6px;
-                text-decoration: none;
-                font-weight: bold;
-            "
-        >
-            View Project on GitHub
-        </a>
-
-    </div>
-
-    <!-- Add future standalone projects here -->
-
-</section>
-
-<!-- Certifications Section -->
-<section id="certifications">
-    <h2>Certifications &amp; Learning</h2>
-
-    <h4>Completed</h4>
-
-    <ul>
-        <li>Associate in Applied Science — Cybersecurity</li>
-        <li>Google Cybersecurity Professional Certificate</li>
-    </ul>
-
-    <h4>In Progress</h4>
-
-    <ul>
-        <li>CompTIA Security+</li>
-        <li>TryHackMe Practical Cybersecurity Training</li>
-        <li>Hack The Box Labs</li>
-    </ul>
+            <ul>
+                <li>CompTIA Security+</li>
+                <li>TryHackMe Practical Cybersecurity Training</li>
+                <li>Hack The Box Labs</li>
+            </ul>
     
-</section>
+        </section>
         <!-- Contact Section -->
         <section id="contact">
             <h2>Contact</h2>
             <p>If you'd like to connect or have any questions, feel free to reach out!</p>
             <ul>
-                <li>Email: <a href="widdowsonjacob@gmail.com">widdowsonjacob@gmail.com</a></li>
-                <li>LinkedIn: <a href="https://www.linkedin.com/in/jacob-widdowson/" target="_blank"> https://www.linkedin.com/in/jacob-widdowson</a></li>
-                <li>GitHub: <a href="https://github.com/jbwiddowson" target="_blank">https://github.com/jbwiddowson/</a></li>
+                <li>Email: <a href="mailto:widdowsonjacob@gmail.com">widdowsonjacob@gmail.com</a></li>
+                <li>LinkedIn: <a href="https://www.linkedin.com/in/jacob-widdowson/" target="_blank" rel="noopener noreferrer"> https://www.linkedin.com/in/jacob-widdowson</a></li>
+                <li>GitHub: <a href="https://github.com/jbwiddowson" target="_blank" rel="noopener noreferrer">https://github.com/jbwiddowson/</a></li>
             </ul>
         </section>
-    </div>
+    </main>
 
     <footer>
-        <p>&copy; 2025 Jacob. All Rights Reserved.</p>
+        <p>&copy; 2026 Jacob Widdowson. All Rights Reserved.</p>
     </footer>
 
 </body>
